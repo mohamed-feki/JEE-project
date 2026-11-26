@@ -1,0 +1,54 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  Fragment commun : pied de page + scripts.
+  Ferme les balises ouvertes par header.jspf (container, main, body, html).
+--%>
+    </div><!-- /.container -->
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer class="pied-page">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <a class="marque marque-claire mb-3" href="${pageContext.request.contextPath}/catalogue1.jsp">
+                    <span class="marque-logo"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                    <span class="marque-nom">Tech<span>Nova</span></span>
+                </a>
+                <p class="pied-texte">Le matériel informatique qui vous ressemble : ordinateurs, périphériques et accessoires, livrés rapidement.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="pied-titre">Boutique</h2>
+                <ul class="pied-liens">
+                    <li><a href="${pageContext.request.contextPath}/catalogue1.jsp">Catalogue · page 1</a></li>
+                    <li><a href="${pageContext.request.contextPath}/catalogue2.jsp">Catalogue · page 2</a></li>
+                    <li><a href="${pageContext.request.contextPath}/afficherPanier.jsp">Mon panier</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <h2 class="pied-titre">Nos engagements</h2>
+                <ul class="pied-liens pied-engagements">
+                    <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Livraison offerte</li>
+                    <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Paiement sécurisé</li>
+                    <li><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Retours sous 30 jours</li>
+                </ul>
+            </div>
+        </div>
+        <div class="pied-bas">
+            <span>&copy; 2026 TechNova · Projet E-commerce MVC (Servlets, JSP, JavaBeans)</span>
+            <a href="${pageContext.request.contextPath}/admin.jsp"><i class="fa-solid fa-lock me-1" aria-hidden="true"></i>Espace administrateur</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Les messages de succès se ferment automatiquement après 5 secondes
+    document.querySelectorAll('.alerte-flash.alert-success').forEach(function (alerte) {
+        setTimeout(function () {
+            bootstrap.Alert.getOrCreateInstance(alerte).close();
+        }, 5000);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Descripteur de déploiement (facultatif : les servlets sont déclarées par @WebServlet).
+  Il sert ici à : forcer l'UTF-8 partout, définir la page d'accueil et les pages d'erreur.
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <display-name>TechNova - Projet E-commerce MVC</display-name>
+
+    <!-- Encodage UTF-8 des requêtes et réponses (caractères accentués) -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
+    <!-- Encodage des JSP et fragments, suppression des lignes vides laissées par les directives -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <trim-directive-whitespaces>true</trim-directive-whitespaces>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- Page d'accueil : /boutique-mvc/ affiche le catalogue -->
+    <welcome-file-list>
+        <welcome-file>catalogue1.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Session : 30 minutes, cookie inaccessible au JavaScript -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- Pages d'erreur personnalisées -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/erreur.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/erreur.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/erreur.jsp</location>
+    </error-page>
+</web-app>

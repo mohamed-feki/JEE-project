@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# Eclipse
+bin/
+.classpath
+.project
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Compiled / packaged files
+*.class
+*.war
+*.jar
+
+# OS
+.DS_Store
+Thumbs.db
